@@ -1,0 +1,21 @@
+import requests
+
+url = "https://cloud.uipath.com/mksintruments/MKS/orchestrator_/odata/Queues/UiPathODataSvc.StartTransaction"
+headers = {
+    "X-UIPATH-OrganizationUnitId": "772140",
+    "Authorization": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjlGODM3QTBDRTk3NTQ4ODRFOEVENTlGRUM3RTREOTZDNDQ1NTRERDciLCJ4NXQiOiJuNE42RE9sMVNJVG83Vm4teC1UWmJFUlZUZGMiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2Nsb3VkLnVpcGF0aC5jb20vaWRlbnRpdHlfIiwibmJmIjoxNzgyMjIwMjI5LCJpYXQiOjE3ODIyMjA1MjksImV4cCI6MTc4MjIyNDEyOSwiYXVkIjpbIklkZW50aXR5U2VydmVyQXBpIiwiT3JjaGVzdHJhdG9yQXBpVXNlckFjY2VzcyIsIkNvbm5lY3Rpb25TZXJ2aWNlIiwiT01TIl0sInNjb3BlIjpbIm9wZW5pZCIsInByb2ZpbGUiLCJlbWFpbCIsInRlbmFudCIsIklkZW50aXR5U2VydmVyQXBpIiwiT3JjaGVzdHJhdG9yQXBpVXNlckFjY2VzcyIsIkNvbm5lY3Rpb25TZXJ2aWNlIiwiT01TIl0sImFtciI6WyJleHRlcm5hbCJdLCJzdWJfdHlwZSI6InVzZXIiLCJjbGllbnRfaWQiOiJiYjU1YzBhMi1kMmNjLTQwN2EtOWMxZS01ZjY1ZTEyZWFlNzciLCJzdWIiOiJlZTk1MDE4Ni00MjA5LTRkYjEtOTRiNi03OTU2OTk1ZmMwMzQiLCJhdXRoX3RpbWUiOjE3ODIxMDEzMDcsImlkcCI6ImFhZCIsImVtYWlsIjoicmlzaGFiaC5tYXRodXIuZXh0QG1rc2luc3QuY29tIiwiQXNwTmV0LklkZW50aXR5LlNlY3VyaXR5U3RhbXAiOiJHQURCRjNTTDJGR0xQUFlWQk9CN05RUUVOVElWNkZGQyIsImV4dF9zdWIiOiJzdldMMXVkMGVjLVItWGNjbXV2UjNEU3R0T18wZmd6eVdFVHoxZFV2eTUwIiwicHJ0X2lkIjoiYWU2NDgyN2QtZTlmMC00NTU5LTgxMGEtMzllYzExYjE4ZGNkIiwiaG9zdCI6IkZhbHNlIiwiZmlyc3RfbmFtZSI6IlJpc2hhYmgiLCJsYXN0X25hbWUiOiJNYXRodXIiLCJwcnRfYWRtIjoiRmFsc2UiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJyaXNoYWJoLm1hdGh1ci5leHRAbWtzaW5zdC5jb20iLCJuYW1lIjoicmlzaGFiaC5tYXRodXIuZXh0QG1rc2luc3QuY29tIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJleHRfaWRwX2lkIjoiNDkxIiwiZXh0X2lkcF9kaXNwX25hbWUiOiJhYWQiLCJzaWQiOiJFMTg1MURBNTY5MTQ0QjQ3NDJCNEY5N0U2OUM3NUM0RiJ9.hr_HpkAH0p2O1GY5PGq2pgKwgWjuPFxJ-3MSODscdowOF8_rCE2rhKsV6rlvHQFRLAeshIUsuVX5vWIDQDl1lmjnF-00S1l7pacMu43adksjJNZjv4QBKbhmOFW2A2YDhyWd_xs0kkGB2IpAnrQL22BWOgKNUu0LdmdTUGxIRfkpfCmKTCDej7lV7geiDMlHFbW-oybTIabe0GK-4wRCsuX2e4UL77IwobKkav1yd-1yVKMYWg-pI8OHCyBpCIEL73BHs_RPvnE8rv0q5y-plVRE3Z6UsqydjDYr-ltmR2JAgiOBDsX91IuULvH_P8or7pUbzdxvixotJSfszHsWRw",
+    "Content-Type": "application/json"
+}
+payload = {
+    "transactionData": {
+        "Name": "Uploader_Queue",
+        "SpecificContent": {}
+    }
+}
+
+response = requests.post(url, headers=headers, json=payload)
+if response.status_code == 200:
+    data = response.json()
+    print(f"Started transaction, Id: {data['Id']}, Key: {data['Key']}")
+elif response.status_code == 204:
+    print("No New items left.")
